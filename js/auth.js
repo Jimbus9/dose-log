@@ -9,7 +9,7 @@ import {state} from "./state.js";
 import {$, esc, store, errText, banner} from "./util.js";
 import {isLogger} from "./selectors.js";
 import {render, route, viewFromHash} from "./render.js";
-import {loadEntries, loadSettings, loadMembers, loadAppts, loadGlucose, loadNotes, subscribe} from "./data.js";
+import {loadEntries, loadSettings, loadMembers, loadAppts, loadGlucose, loadNotes, loadMeds, subscribe} from "./data.js";
 
 function showAuthError(msg){
   const e = $("#auth-err");
@@ -70,7 +70,7 @@ async function afterLogin(session){
 
   // The dose-logging phone starts on the big buttons; everyone else starts on the log.
   if (!viewFromHash()) state.view = isLogger() ? "home" : "log";
-  await Promise.all([loadEntries(), loadSettings(), loadMembers(), loadAppts(), loadGlucose(), loadNotes()]);
+  await Promise.all([loadEntries(), loadSettings(), loadMembers(), loadAppts(), loadGlucose(), loadNotes(), isLogger() ? null : loadMeds()]);
   state.loaded = true;
   subscribe();
   route();
