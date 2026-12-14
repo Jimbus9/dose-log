@@ -53,6 +53,16 @@ export async function loadNotes(){
   if (!error && data) state.notes = data.slice().sort((x, y) => (y.happened_on || "").localeCompare(x.happened_on || "") || new Date(y.created_at) - new Date(x.created_at));
 }
 
+/** The medicines list and its change log. Quietly empty if 15-medicines.sql hasn't been run, or for the Home-screen phone. */
+export async function loadMeds(){
+  const [meds, changes] = await Promise.all([
+    db.from("medicines").select("*").order("name"),
+    db.from("medicine_changes").select("*").order("happened_on", {ascending: false}).order("created_at", {ascending: false}).limit(500)
+  ]);
+  if (!meds.error && meds.data) state.meds = meds.data;
+  if (!changes.error && changes.data) state.medChanges = changes.data;
+}
+
 /** Appointments from the last 120 days onwards, soonest first. */
 export async function loadAppts(){
   const since = new Date(Date.now() - 120 * DAY_MS).toISOString();
@@ -86,6 +96,12 @@ function scheduleGlucoseReload(){
   glucoseTimer = setTimeout(async () => { await loadGlucose(); softRender(); }, 500);
 }
 
+let medsTimer = null;
+function scheduleMedsReload(){
+  clearTimeout(medsTimer);
+  medsTimer = setTimeout(async () => { await loadMeds(); softRender(); }, 400);
+}
+
 /** Listen for changes made on other phones, so the log updates without a refresh. */
 export function subscribe(){
   if (state.channel) return;
@@ -94,6 +110,8 @@ export function subscribe(){
     .on("postgres_changes", {event: "*", schema: "public", table: "settings"}, async () => { await loadSettings(); softRender(); })
     .on("postgres_changes", {event: "*", schema: "public", table: "appointments"}, async () => { await loadAppts(); softRender(); })
     .on("postgres_changes", {event: "*", schema: "public", table: "journal"}, async () => { await loadNotes(); softRender(); })
+    .on("postgres_changes", {event: "*", schema: "public", table: "medicines"}, scheduleMedsReload)
+    .on("postgres_changes", {event: "*", schema: "public", table: "medicine_changes"}, scheduleMedsReload)
     .on("postgres_changes", {event: "*", schema: "public", table: "glucose"}, scheduleGlucoseReload)
     .on("postgres_changes", {event: "*", schema: "public", table: "libre_status"}, scheduleGlucoseReload)
     .subscribe();

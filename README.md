@@ -17,6 +17,7 @@ A simple shared log of insulin doses and meals, kept by the person taking them a
 - **Log:** today's status for the family, a flag if long-acting hasn't been logged by a set time, and a timeline of every dose, meal and snack.
 - **Calendar:** a shared month calendar of appointments. The Home screen shows the next one.
 - **Journal:** after an appointment, whoever went writes what was said, any changes and next steps, so everyone stays up to date.
+- **Meds:** the medicines list: what each one is for, when it's taken, and whether a GP or pharmacist has confirmed it, with a change log of every update. Admins edit it; family can read it.
 - **Safety:** tapping long-acting twice in a day shows a warning first.
 - **Optional:** glucose readings from LibreLinkUp, and reminder notifications if a dose or meal hasn't been logged.
 
@@ -57,6 +58,7 @@ Run these in Supabase → **SQL Editor**: open the file on GitHub, copy its cont
 | `13-integrity.sql` | Yes | "Logged by" can't be faked; limits for the Home-screen phone (see [Who can do what](#who-can-do-what)) |
 | `03-glucose.sql`, `04-schedule.sql` | For glucose | Glucose tables, and the timer that runs `libre-sync` |
 | `06-reminders.sql`, `07-schedule-reminders.sql` | For reminders | Reminder settings, and the timer that runs `reminders` |
+| `15-medicines.sql` | Optional | Meds tab: medicines list and change log |
 | `11-dose-checks.sql` | Optional | Admins can mark doses as checked and get an alert for each new dose |
 | `12-keep-glucose.sql` | Only when upgrading | Keeps glucose readings if an older copy of `libre-sync`, which deleted them after 90 days, is still deployed |
 
@@ -141,6 +143,7 @@ The database enforces all of this, not just the app (`09-admin-role.sql` and `13
 - **Admin:** everything, including Settings, the family list and marking doses as checked.
 - **Family:** log, edit and remove entries; add and edit appointments and journal entries.
 - **Logs doses** (the Home-screen phone): log doses, meals and snacks, and change or remove only the ones it logged; write journal entries, and edit or delete only its own; read appointments. It can look back at the log, calendar and journal unless an admin turns that off in Settings.
+- **Meds tab** (`15-medicines.sql`): admins add, edit and remove medicines and change-log notes; family can read them; the Home-screen phone can't see them.
 - "Logged by", "Written by" and "Created by" are always set by the database from the signed-in email, and a new dose can't arrive already marked as checked.
 
 ## Privacy and safety notes
@@ -189,10 +192,10 @@ There is no build step: the browser loads the files in `js/` directly as ES modu
 | `js/client.js` | Creates the Supabase client from `config.js` |
 | `js/state.js`, `js/selectors.js` | The shared state object, and read-only questions about it |
 | `js/render.js` | Chooses and draws the current screen |
-| `js/views/` | One file per screen (home, log, glucose, calendar, journal, settings, login) |
+| `js/views/` | One file per screen (home, log, glucose, calendar, journal, meds, settings, login) |
 | `js/data.js` | Loads data from Supabase and listens for realtime updates |
 | `js/auth.js` | Email-code sign-in |
-| `js/actions/` | Everything that changes data: logging, appointments, journal, settings |
+| `js/actions/` | Everything that changes data: logging, appointments, journal, medicines, settings |
 | `js/events.js` | Click, submit and change handling |
 | `js/push.js` | Reminder notification subscription |
 | `js/vendor/` | `@supabase/supabase-js` 2.45.4, from the npm package's `dist/umd` folder (MIT licence alongside) |

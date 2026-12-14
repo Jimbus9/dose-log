@@ -16,6 +16,7 @@ import {newAppt, editAppt, saveAppt, removeAppt} from "./actions/appointments.js
 import {openNoteForm, startWriteUp, editNote, readNote, saveNote, removeNote} from "./actions/journal.js";
 import {saveSettings, addMember, changeRole, removeMember} from "./actions/settings.js";
 import {openHistory, shiftDay, exportCsv} from "./actions/history.js";
+import {newMed, editMed, saveMed, removeMed, newChange, saveChange, removeChange} from "./actions/meds.js";
 
 export function initEvents(){
   window.addEventListener("hashchange", () => {
@@ -51,6 +52,11 @@ async function onClick(ev){
   if (d.rmnote) return removeNote(d.rmnote);
   if (d.histday) return openHistory(d.histday);
   if (d.export) return exportCsv(d.export);
+  if (d.editmed) return editMed(d.editmed);
+  if (d.askmed){ state.confirmMed = d.askmed; return render(); }
+  if (d.rmmed) return removeMed(d.rmmed);
+  if (d.askchange){ state.confirmChange = d.askchange; return render(); }
+  if (d.rmchange) return removeChange(d.rmchange);
   if (d.askmember){ state.confirmMember = d.askmember; return render(); }
   if (d.rmmember) return removeMember(d.rmmember);
 
@@ -82,6 +88,16 @@ async function onClick(ev){
     case "note-new": openNoteForm({happened_on: dayKey(Date.now())}); break;
     case "note-cancel": state.noteForm = null; render(); break;
     case "cancel-note": state.confirmNote = null; render(); break;
+    case "med-tab-list": state.medTab = "list"; state.changeForm = null; render(); break;
+    case "med-tab-log": state.medTab = "log"; state.medForm = null; render(); break;
+    case "med-new": newMed(); break;
+    case "med-cancel": state.medForm = null; render(); break;
+    case "cancel-med": state.confirmMed = null; render(); break;
+    case "med-show-stopped": state.medShowStopped = true; render(); break;
+    case "med-hide-stopped": state.medShowStopped = false; render(); break;
+    case "change-new": newChange(); break;
+    case "change-cancel": state.changeForm = null; render(); break;
+    case "cancel-change": state.confirmChange = null; render(); break;
     case "push-on": enablePush(); break;
     case "alerts-on": enablePush("alerts"); break;
     case "history": location.hash = "#history"; openHistory(); break;
@@ -106,6 +122,8 @@ function onSubmit(ev){
   if (id === "member-form") addMember();
   if (id === "appt-form") saveAppt();
   if (id === "note-form") saveNote();
+  if (id === "med-form") saveMed();
+  if (id === "change-form") saveChange();
 }
 
 function onChange(ev){

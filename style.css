@@ -211,3 +211,22 @@ textarea.input{font-size:18px;line-height:1.4;resize:vertical;min-height:96px}
 .today-so-far time{font-weight:700;font-variant-numeric:tabular-nums}
 .today-so-far .what{min-width:0;overflow-wrap:anywhere}
 @media (prefers-reduced-motion: reduce){.big:active{transform:none}}
+
+/* Meds tab */
+.med-seg{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px}
+.med-seg button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-weight:700;font-size:16px}
+.med-seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.med-card .strength{font-weight:400;color:var(--muted)}
+.med-card .for{font-size:17px;color:var(--long);font-weight:700}
+.med-card.is-off{opacity:.8}
+.med-card .pills{display:flex;flex-wrap:wrap;gap:6px}
+.slots{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots legend{font-weight:700;font-size:16px;margin-bottom:6px;padding:0}
+.change-what{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.row2 > .field{min-width:0}
+.row2 .input{min-width:0;width:100%}
+textarea.input{font-family:inherit;color:inherit}
+/* Six tabs (with Meds) still fit a narrow phone */
+.tabs{gap:2px}
+.tabs a{flex:1 1 auto;min-width:0;padding:8px 4px;font-size:14px}
+.tabs a.tab-icon{flex:0 0 38px}

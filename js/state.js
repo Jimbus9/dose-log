@@ -24,6 +24,19 @@ export const ROLE_LABEL = {
 /** Used until the settings row has loaded. The database row overrides all of these. */
 export const DEFAULT_SETTINGS = {name: "", long_units: 20, meal_units: 6, long_by: "10:00"};
 
+/** When a medicine is taken, in the order the Meds tab shows them. */
+export const MED_SLOTS = {
+  morning: "Morning", lunch: "Lunch", tea: "Tea", bed: "Bed", as_needed: "As needed", monthly: "Monthly"
+};
+
+/** Medicine status values (medicines.status) and how they're shown. */
+export const MED_STATUS = {
+  taking: "Taking", reducing: "Reducing", stopped: "Stopped", paperwork_only: "On paperwork, not taking"
+};
+
+/** Who confirmed a medicine (medicines.confirmed_by). Empty means not confirmed. */
+export const MED_CONFIRMED = {gp: "GP", pharmacist: "Pharmacist", hospital: "Hospital"};
+
 /** How many days of log the app loads. */
 export const HISTORY_DAYS = 14;
 
@@ -40,6 +53,9 @@ export const state = {
   appts: [], calMonth: null, calDay: null, apptForm: null, confirmAppt: null,
   notes: [], noteForm: null, confirmNote: null, focusNote: null,
   glucose: [], libreStatus: null,
+  // Meds tab: the medicines list, its change log, and what's open on screen.
+  meds: [], medChanges: [], medForm: null, confirmMed: null, medShowStopped: false,
+  medTab: "list", changeForm: null, confirmChange: null,
   // Glucose history screen: the day on show (YYYY-MM-DD), its readings and log entries,
   // and a summary of recent days.
   hist: {day: null, readings: [], entries: [], days: null, loading: false, exporting: null},
