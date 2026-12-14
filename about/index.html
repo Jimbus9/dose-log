@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dose Log: a shared insulin log for families</title>
-<meta name="description" content="Dose Log is a simple, self-hosted app for logging insulin, meals and appointments, so a family helping someone with diabetes all sees the same picture.">
+<title>Dose Log: a shared medication log for families</title>
+<meta name="description" content="Dose Log is a simple, self-hosted app for families looking after someone together: medicines, appointments and notes in one place, with built-in insulin logging for diabetes.">
 <meta property="og:title" content="Dose Log">
-<meta property="og:description" content="A shared insulin log for families helping someone with diabetes. Three big buttons for them, one clear picture for everyone else.">
+<meta property="og:description" content="A shared medication log for families caring for someone together. Big, simple buttons for them, one clear picture for everyone else.">
 <meta property="og:image" content="../docs/screenshots/home.png">
 <meta name="theme-color" content="#0E7471">
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
@@ -105,7 +105,7 @@ footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
 <div class="hero">
   <div>
     <h1>One shared log, so the whole family <em>knows where things stand.</em></h1>
-    <p class="lede">Dose Log is a simple app for logging insulin, meals and appointments. Three big buttons for the person taking the doses. One clear picture for everyone helping them.</p>
+    <p class="lede">Dose Log is a simple app for families looking after someone together: what they take, when and why, what the doctor said, and what's coming up. Big buttons for the person being cared for. One clear picture for everyone helping them.</p>
     <div class="ctas">
       <a class="pill dark" href="https://github.com/Jimbus9/dose-log#set-up-your-own">Set up your own</a>
       <a class="pill" href="#screens">See the app</a>
@@ -122,7 +122,8 @@ footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
       <h2>I built it for my dad.</h2>
       <p>My dad has diabetes, and a few of us in the family help out. Before this, keeping track meant screenshots, texts and phone calls: has he had his long-acting today? What did he eat? What did the nurse say?</p>
       <p>Several of us took him to appointments, and each time the news had to be passed round by word of mouth. Everyone needed the same information, and nobody had all of it.</p>
-      <p>The apps that already exist are either built for the person managing their own diabetes, with graphs and settings everywhere, or built for carers. Nothing was simple enough for Dad to use and shared enough for the rest of us.</p>
+      <p>Then it turned out nobody had a reliable list of his medicines either. Not Dad, not us, and not the paperwork. So the app grew a Meds tab: what he's on, when, what each one is for, and whether a GP or pharmacist has confirmed it.</p>
+      <p>The apps that already exist are either built for the person managing their own condition, with graphs and settings everywhere, or built for carers. Nothing was simple enough for Dad to use and shared enough for the rest of us.</p>
     </div>
     <div class="quote">
       Dad taps a big button. The rest of us see it straight away.
@@ -154,13 +155,20 @@ footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
 <section>
   <p class="kicker">What it does</p>
   <h2>A few features, chosen on purpose.</h2>
+  <h3 style="margin:32px 0 0;font-size:21px">For any family sharing the care</h3>
   <div class="features">
-    <div class="card" style="--c:var(--long)"><h3><i></i>Second-dose warning</h3><p>Tap long-acting twice in one day and it asks first. The family gets a flag if it hasn't been logged by a set time.</p></div>
-    <div class="card" style="--c:var(--meal)"><h3><i></i>Reminders</h3><p>A notification on their phone if a meal or dose hasn't been logged yet. Nothing if it has.</p></div>
-    <div class="card" style="--c:var(--snack)"><h3><i></i>Glucose graph</h3><p>Optional readings from LibreLinkUp, with doses and meals marked on the same timeline.</p></div>
+    <div class="card"><h3><i></i>Medicines list</h3><p>Every medicine, when it's taken, how and what it's for. Each one stays marked "not confirmed" until a GP or pharmacist checks it, and every change is logged with a date.</p></div>
+    <div class="card"><h3><i></i>Appointment journal</h3><p>Whoever went to the appointment writes down what was said. Everyone else reads it instead of asking.</p></div>
     <div class="card"><h3><i></i>Shared calendar</h3><p>Appointments in one place. The home screen shows the next one coming up.</p></div>
     <div class="card"><h3><i></i>Checked by family</h3><p>Admins can mark each dose as seen and agreed, and get an alert when a new one is logged.</p></div>
+    <div class="card"><h3><i></i>Reminders</h3><p>A notification on their phone if a meal or dose hasn't been logged yet. Nothing if it has.</p></div>
     <div class="card"><h3><i></i>Private by design</h3><p>Only emails on your family list can sign in. The database enforces that on every request.</p></div>
+  </div>
+  <h3 style="margin:40px 0 0;font-size:21px">Built in for diabetes and insulin</h3>
+  <div class="features">
+    <div class="card" style="--c:var(--long)"><h3><i></i>Three big buttons</h3><p>Long-acting, meal plus insulin, and snack. One tap logs it with the time. Food can be a photo, a few words, or carbs.</p></div>
+    <div class="card" style="--c:var(--long)"><h3><i></i>Second-dose warning</h3><p>Tap long-acting twice in one day and it asks first. The family gets a flag if it hasn't been logged by a set time.</p></div>
+    <div class="card" style="--c:var(--snack)"><h3><i></i>Glucose graph</h3><p>Optional readings from LibreLinkUp, with doses and meals marked on the same timeline.</p></div>
   </div>
 </section>
 
@@ -169,7 +177,7 @@ footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
     <div class="mark" aria-hidden="true">!</div>
     <div>
       <h2>A log, not a doctor.</h2>
-      <p>Dose Log only records what the person says they took. It never suggests, calculates or adjusts a dose, and it never will. Always follow your diabetes team's plan.</p>
+      <p>Dose Log only records what the person says they took and what the family writes down. It never suggests, calculates or adjusts a dose, and it doesn't check medicines against each other. Always follow the plan from their GP, pharmacist or diabetes team.</p>
       <p>It isn't a medical device, and it comes with no warranty.</p>
     </div>
   </div>
