@@ -26,7 +26,7 @@ export async function sendCode(email){
     // Supabase reports the sign-up block (supabase/10-block-signups.sql) as a generic database error
     const notListed = /database error saving new user|not on the family list/i.test(error.message || "");
     showAuthError(rateLimited ? "Too many emails sent for now. Wait a while, then try again."
-      : notListed ? "That email isn't on the family list. Ask the person who runs Dose Log to add it, then try again."
+      : notListed ? "That email isn't on this family's list. If you're family, ask whoever set this copy up to add you. If you want Dose Log for your own family, set up your own copy (link below)."
       : "Couldn't send the email: " + errText(error));
     return false;
   }

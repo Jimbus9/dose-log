@@ -22,5 +22,6 @@ export function loginView(){
         <input class="input" id="email-in" type="email" autocomplete="email" inputmode="email" value="${esc(email)}" required></div>
       <p class="err" id="auth-err" hidden></p>
       <button class="primary dark" id="email-btn" type="submit">Email me a code</button>
+      <p class="date">This is one family's private copy of Dose Log. Only people on its family list can sign in. Want it for your own family? <a href="https://github.com/Jimbus9/dose-log#set-up-your-own">Set up your own copy</a>.</p>
     </form>`;
 }
